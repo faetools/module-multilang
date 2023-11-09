@@ -1,0 +1,11 @@
+{{- if eq .Lang "de" -}}
+	{{- .Content -}}
+{{- else -}}
+	{{- with where .Page.Translations ".Lang" "de" }}
+		{{- partial "multilang/merge" (dict
+			"First" (index . 0)
+			"Second" $.Page) -}}
+	{{- else -}}
+		{{- .Content -}}
+	{{- end -}}
+{{- end -}}
