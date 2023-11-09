@@ -1,0 +1,15 @@
+{{ define "main" }}
+
+<h1>{{ .Title }}</h1>
+
+{{- partial "multilang/content" .Page -}}
+
+<h2>Subpages</h2>
+
+<ul>
+{{ range .Pages }}
+	<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+{{ end }}
+</ul>
+
+{{ end }}
