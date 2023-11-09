@@ -1,4 +1,4 @@
-module github.com/faetools/module-podcast
+module github.com/faetools/module-multilang
 
 go 1.21.3
 
