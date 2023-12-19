@@ -1,8 +1,8 @@
 module github.com/faetools/module-multilang
 
-go 1.21.4
+go 1.21.5
 
 require (
-	github.com/faetools/module-css-bundler v0.0.0-20231201225759-fa48cd38ea63 // indirect
-	github.com/faetools/module-html-nodes v0.0.0-20231201230908-530d7c106d43 // indirect
+	github.com/faetools/module-css-bundler v0.0.0-20231219154506-0b5ea8b7a005 // indirect
+	github.com/faetools/module-html-nodes v0.0.0-20231219154424-430c0b34b1f9 // indirect
 )
