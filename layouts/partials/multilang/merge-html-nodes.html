@@ -4,118 +4,127 @@
 {{- if gt (len $f_nodes) (len $s_nodes) -}}
 	{{- $f := index $f_nodes (len $s_nodes) -}}
 	{{- warnf "multilang/merge-html-nodes: the node %#v on %s does not exist on %s"
-		$f .First.Page .Second.Page -}}
+		$f .First.Page .Second.Page
+	-}}
 {{- end -}}
 
 {{- range $i, $s := $s_nodes -}}
 	{{- if not (isset $f_nodes $i) -}}
 		{{- warnf "multilang/merge-html-nodes: the node %#v on %s does not exist on %s"
-			$s $.Second.Page $.First.Page -}}
+			$s $.Second.Page $.First.Page
+		-}}
 	{{- else -}}
 
-	{{ $f := index $f_nodes $i -}}
+		{{ $f := index $f_nodes $i -}}
 
-	{{ if ne $s.Tag $f.Tag }}
-		{{ warnf "multilang/merge-html-nodes: the tag %q on %s does not match tag %q on %s"
-			$f.TagStart $.First.Page $s.TagStart $.Second.Page }}
-	{{ end }}
-
-	{{- /* Is two different YouTube videos? */ -}}
-	{{- $isDifferentVideo := false }}
-	{{- $pattern := `<iframe src[^ ]+` -}}
-
-	{{- with (where $f.Children "TagStart" "like" $pattern) -}}
-		{{- $src := index (findRE $pattern (index . 0).TagStart) 0 -}}
-
-		{{- with (where $s.Children "TagStart" "like" $pattern) }}
-			{{ $src2 := index (findRE $pattern (index . 0).TagStart) 0 -}}
-			{{ if ne $src $src2 }}
-				{{ $isDifferentVideo = true }}
-			{{ end }}
+		{{ if ne $s.Tag $f.Tag }}
+			{{ warnf "multilang/merge-html-nodes: the tag %q on %s does not match tag %q on %s"
+				$f.TagStart $.First.Page $s.TagStart $.Second.Page
+			}}
 		{{ end }}
-	{{- end -}}
 
-	{{- /* Render certain nodes only for one language */ -}}
-	{{- if eq $f.TagStart `<div class="quiz-content">` -}}
-		{{- partial "html-node/render" $f -}}
-	{{- else if $isDifferentVideo -}}
-		{{- partial "html-node/render" $f -}}
-		{{- partial "html-node/render" $s -}}
-	{{- else -}}
+		{{- /* Is two different YouTube videos? */ -}}
+		{{- $isDifferentVideo := false }}
+		{{- $pattern := `<iframe src[^ ]+` -}}
 
-	{{- $s.TagStart -}}
+		{{- with (where $f.Children "TagStart" "like" $pattern) -}}
+			{{- $src := index (findRE $pattern (index . 0).TagStart) 0 -}}
 
-	{{- $renderFull := $s.Tag | in (slice "p" "h1" "h2" "h3" "li") -}}
-
-	{{- if $renderFull -}}
-		{{ $fChildren := $f.Children }}
-		{{ $sChildren := $s.Children }}
-		{{ $fSublist := dict }}
-		{{ $sSublist := dict }}
-
-		{{- if eq $s.Tag "li" -}}
-			{{- $fLastIdx := sub (len $f.Children) 1 -}}
-			{{- $sLastIdx := sub (len $s.Children) 1 -}}
-
-			{{- with index $f.Children $fLastIdx -}}
-				{{- if or (eq .Tag "ol") (eq .Tag "ul") -}}
-					{{- /* There is a sublist */ -}}
-					{{ $fSublist = . }}
-					{{ $sSublist = index $s.Children $sLastIdx }}
-
-					{{- /* Remove the sublist */ -}}
-					{{ $fChildren = $fChildren | first $fLastIdx }}
-					{{ $sChildren = $sChildren | first $sLastIdx }}
-				{{- end -}}
-			{{- end -}}
+			{{- with (where $s.Children "TagStart" "like" $pattern) }}
+				{{ $src2 := index (findRE $pattern (index . 0).TagStart) 0 -}}
+				{{ if ne $src $src2 }}
+					{{ $isDifferentVideo = true }}
+				{{ end }}
+			{{ end }}
 		{{- end -}}
 
-		<span lang="{{ $.First.Lang }}" class="de">
-			{{- partial "html-node/render" (dict "Data" $f.Data "Children" $fChildren) -}}
-		</span><span lang="{{ $.Second.Lang }}" class="trans">
-			{{- partial "html-node/render" (dict "Data" $s.Data "Children" $sChildren) -}}
-		</span>
-
-		{{- if $fSublist -}}
-			{{- /* Render sublists */ -}}
-			{{- partial "multilang/merge-html-nodes" (dict
-				"First"  (dict
-					"Nodes" (slice $fSublist)
-					"Page" $.First.Page
-					"Lang" $.First.Lang)
-				"Second" (dict
-					"Nodes" (slice $sSublist)
-					"Page" $.Second.Page
-					"Lang" $.Second.Lang)
-				) -}}
-		{{- end -}}
-	{{- else -}}
-		{{- if eq $s.Data $f.Data | or ("featherlight" | in $f.Data) -}}
-			{{- $s.Data -}}
+		{{- /* Render certain nodes only for one language */ -}}
+		{{- if eq $f.TagStart `<div class="quiz-content">` -}}
+			{{- partial "html-node/render" $f -}}
+		{{- else if $isDifferentVideo -}}
+			{{- partial "html-node/render" $f -}}
+			{{- partial "html-node/render" $s -}}
 		{{- else -}}
-			<span lang="{{ $.First.Lang }}" class="de">
-				{{- $f.Data -}}
-			</span><span lang="{{ $.Second.Lang }}" class="trans">
-				{{- $s.Data -}}
-			</span>
+
+			{{- $s.TagStart -}}
+
+			{{- $renderFull := $s.Tag | in (slice "p" "h1" "h2" "h3" "li") -}}
+
+			{{- if $renderFull -}}
+				{{ $fChildren := $f.Children }}
+				{{ $sChildren := $s.Children }}
+				{{ $fSublist := dict }}
+				{{ $sSublist := dict }}
+
+				{{- if eq $s.Tag "li" -}}
+					{{- $fLastIdx := sub (len $f.Children) 1 -}}
+					{{- $sLastIdx := sub (len $s.Children) 1 -}}
+
+					{{- with index $f.Children $fLastIdx -}}
+						{{- if or (eq .Tag "ol") (eq .Tag "ul") -}}
+							{{- /* There is a sublist */ -}}
+							{{ $fSublist = . }}
+							{{ $sSublist = index $s.Children $sLastIdx }}
+
+							{{- /* Remove the sublist */ -}}
+							{{ $fChildren = $fChildren | first $fLastIdx }}
+							{{ $sChildren = $sChildren | first $sLastIdx }}
+						{{- end -}}
+					{{- end -}}
+				{{- end -}}
+
+				<span lang="{{ $.First.Lang }}" class="de">
+					{{- partial "html-node/render" (dict "Data" $f.Data "Children" $fChildren) -}}
+				</span><span lang="{{ $.Second.Lang }}" class="trans">
+					{{- partial "html-node/render" (dict "Data" $s.Data "Children" $sChildren) -}}
+				</span>
+
+				{{- if $fSublist -}}
+					{{- /* Render sublists */ -}}
+					{{- partial "multilang/merge-html-nodes" (dict
+						"First" (dict
+							"Nodes" (slice $fSublist)
+							"Page" $.First.Page
+							"Lang" $.First.Lang
+						)
+						"Second" (dict
+							"Nodes" (slice $sSublist)
+							"Page" $.Second.Page
+							"Lang" $.Second.Lang
+						)
+					)
+					-}}
+				{{- end -}}
+			{{- else -}}
+				{{- if eq $s.Data $f.Data | or ("featherlight" | in $f.Data) -}}
+					{{- $s.Data -}}
+				{{- else -}}
+					<span lang="{{ $.First.Lang }}" class="de">
+						{{- $f.Data -}}
+					</span><span lang="{{ $.Second.Lang }}" class="trans">
+						{{- $s.Data -}}
+					</span>
+				{{- end -}}
+
+				{{- /* Render children */ -}}
+				{{- partial "multilang/merge-html-nodes" (dict
+					"First" (dict
+						"Nodes" $f.Children
+						"Page" $.First.Page
+						"Lang" $.First.Lang
+					)
+					"Second" (dict
+						"Nodes" $s.Children
+						"Page" $.Second.Page
+						"Lang" $.Second.Lang
+					)
+				)
+				-}}
+			{{ end }}
+
+			{{- $s.TagEnd -}}
+
 		{{- end -}}
-
-		{{- /* Render children */ -}}
-		{{- partial "multilang/merge-html-nodes" (dict
-			"First"  (dict
-				"Nodes" $f.Children
-				"Page" $.First.Page
-				"Lang" $.First.Lang)
-			"Second" (dict
-				"Nodes" $s.Children
-				"Page" $.Second.Page
-				"Lang" $.Second.Lang)
-			) -}}
-	{{ end }}
-
-	{{- $s.TagEnd -}}
-
-	{{- end -}}
 
 	{{- end -}}
 {{- end -}}

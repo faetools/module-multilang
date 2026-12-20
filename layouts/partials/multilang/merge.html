@@ -10,12 +10,15 @@
 {{- $s_nodes := partial "html-nodes" .Second.Content -}}
 
 {{- partial "multilang/merge-html-nodes" (dict
-	"First"  (dict
+	"First" (dict
 		"Nodes" $f_nodes
 		"Page" .First
-		"Lang" .First.Lang)
+		"Lang" .First.Lang
+	)
 	"Second" (dict
 		"Nodes" $s_nodes
 		"Page" .Second
-		"Lang" .Second.Lang)
-	) -}}
+		"Lang" .Second.Lang
+	)
+)
+-}}

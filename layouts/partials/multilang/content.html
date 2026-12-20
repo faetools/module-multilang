@@ -4,7 +4,9 @@
 	{{- with where .Page.Translations ".Lang" "de" }}
 		{{- partial "multilang/merge" (dict
 			"First" (index . 0)
-			"Second" $.Page) -}}
+			"Second" $.Page
+		)
+		-}}
 	{{- else -}}
 		{{- .Content -}}
 	{{- end -}}
