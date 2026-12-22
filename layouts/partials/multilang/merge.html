@@ -1,6 +1,13 @@
 {{- /*
-	Empty the scratch of the first page
-	Otherwise, we have the issue of not injecting a script we should inject.
+multilang/merge renders the content of First, a German page, merged with
+that of Second, its translation: it parses each into nodes with html-nodes
+and merges them with multilang/merge-html-nodes.
+
+It first empties the scratch of First: otherwise a script that the content
+should inject is not injected.
+
+First  page.Page
+Second page.Page
 */ -}}
 {{ range $k, $v := .First.Page.Scratch.Values }}
 	{{ $.First.Page.Scratch.Delete $k }}
