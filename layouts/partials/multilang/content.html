@@ -1,3 +1,10 @@
+{{- /*
+multilang/content renders the content of a page: where the page is not in
+German (de) and has a German translation, merged with the content of that
+by multilang/merge, German first, else as it is.
+
+. page.Page
+*/ -}}
 {{- if eq .Lang "de" -}}
 	{{- .Content -}}
 {{- else -}}

@@ -1,11 +1,31 @@
+{{- /*
+multilang/merge-html-nodes renders the nodes of First, a German page, and
+of Second, its translation, merged; each is a map of Nodes, as html-nodes
+returns them, Page and Lang. For each node of Second and the node of First
+in the same place, it renders Second's with the text of both inside, each
+in a span with its language, of class de for First and trans for Second.
+Of a paragraph, h1 to h3 or list item, that is the whole content, a list
+item's last sublist merged after it; of another element, its own text,
+Second's alone where both are the same or First's has featherlight, and
+then its children, merged in turn.
+
+It renders a node of First that is a quiz-content div alone, and both
+nodes where each holds an iframe of a different video. It warns where the
+tags of two nodes differ, and of each node one side has where the other
+has none, which it leaves out.
+
+First  map[string]any
+Second map[string]any
+*/ -}}
 {{- $f_nodes := .First.Nodes -}}
 {{- $s_nodes := .Second.Nodes -}}
 
-{{- if gt (len $f_nodes) (len $s_nodes) -}}
-	{{- $f := index $f_nodes (len $s_nodes) -}}
-	{{- warnf "multilang/merge-html-nodes: the node %#v on %s does not exist on %s"
-		$f .First.Page .Second.Page
-	-}}
+{{- range $i, $f := $f_nodes -}}
+	{{- if not (isset $s_nodes $i) -}}
+		{{- warnf "multilang/merge-html-nodes: the node %#v on %s does not exist on %s"
+			$f $.First.Page $.Second.Page
+		-}}
+	{{- end -}}
 {{- end -}}
 
 {{- range $i, $s := $s_nodes -}}
