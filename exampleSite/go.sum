@@ -14,6 +14,8 @@ github.com/faetools/module-css-bundler v0.0.0-20261222050626-40aaad3ceaa4 h1:QEB
 github.com/faetools/module-css-bundler v0.0.0-20261222050626-40aaad3ceaa4/go.mod h1:s9OrrawpPkbr1nt36aj04ws48Bmq49mPayboQZjnyvQ=
 github.com/faetools/module-css-bundler v0.0.0-20261222170746-303a4324716d h1:MfTxFkz2H0Kcp3zHMOVhXVR8/BDk4Idli20XUkJAc4Q=
 github.com/faetools/module-css-bundler v0.0.0-20261222170746-303a4324716d/go.mod h1:s9OrrawpPkbr1nt36aj04ws48Bmq49mPayboQZjnyvQ=
+github.com/faetools/module-css-bundler v0.0.0-20261223004833-a284fe8c4561 h1:UAZ+5heXSg7bhxTitt15UDu8gv00FDlNZmwSLZC5q7s=
+github.com/faetools/module-css-bundler v0.0.0-20261223004833-a284fe8c4561/go.mod h1:s9OrrawpPkbr1nt36aj04ws48Bmq49mPayboQZjnyvQ=
 github.com/faetools/module-helpers v0.0.0-20261219050356-1b628ef66ad0 h1:JCwBKvnVIiPaNhsXcTzWkPRoq0jfdMZFpJkhvqVwnCU=
 github.com/faetools/module-helpers v0.0.0-20261219050356-1b628ef66ad0/go.mod h1:HuAKjWHoPV/mmaapYiPxn3YxJKCdEDtNq7J4DDkru6I=
 github.com/faetools/module-helpers v0.0.0-20261220023415-066f8b892692 h1:CtSOb8nQ618eeKFA1HtLSAWQoUojcjmDE3evsqMFwIM=
@@ -24,6 +26,8 @@ github.com/faetools/module-helpers v0.0.0-20261222050440-8303e7ef1715 h1:DYPL0qO
 github.com/faetools/module-helpers v0.0.0-20261222050440-8303e7ef1715/go.mod h1:HuAKjWHoPV/mmaapYiPxn3YxJKCdEDtNq7J4DDkru6I=
 github.com/faetools/module-helpers v0.0.0-20261222170624-73cadbde1b92 h1:lbyI8By+/fdJrJ7+AD7v3hz1HR0IocIdkkIvIUrHJ8k=
 github.com/faetools/module-helpers v0.0.0-20261222170624-73cadbde1b92/go.mod h1:HuAKjWHoPV/mmaapYiPxn3YxJKCdEDtNq7J4DDkru6I=
+github.com/faetools/module-helpers v0.0.0-20261223004846-bb35a09f69ca h1:5Q+hllqEW6aWZKqv1uBQ6L5XEc+tegme41wOPtoIBqk=
+github.com/faetools/module-helpers v0.0.0-20261223004846-bb35a09f69ca/go.mod h1:HuAKjWHoPV/mmaapYiPxn3YxJKCdEDtNq7J4DDkru6I=
 github.com/faetools/module-html-nodes v0.0.0-20261219050544-26cab3f1bd29 h1:tjJQVMg1sh3XuQniLL0GpKwMKItwRd7k9FsOKwqt0xs=
 github.com/faetools/module-html-nodes v0.0.0-20261219050544-26cab3f1bd29/go.mod h1:ItzEtJef2B3MaOCBtcTA0InW8k3BhvOunq8LOBidiGI=
 github.com/faetools/module-html-nodes v0.0.0-20261220023612-de95881c32d5 h1:vJ8wzXAdB5OyMhGhaiZ2IpjmY0qaUzcNv3/HQaW0BLU=
@@ -34,3 +38,5 @@ github.com/faetools/module-html-nodes v0.0.0-20261222050932-a10ee460abf1 h1:Lv5o
 github.com/faetools/module-html-nodes v0.0.0-20261222050932-a10ee460abf1/go.mod h1:ozEfwYCQIzmed3pJn0WfPL2sty6eTI8c/xpQrq4rICY=
 github.com/faetools/module-html-nodes v0.0.0-20261222171033-6e1ba50eb41b h1:ef94iLC6qjbbP5LyZcS8yKyVGSSwxjt/x3D0K6Vz6cw=
 github.com/faetools/module-html-nodes v0.0.0-20261222171033-6e1ba50eb41b/go.mod h1:106knd2PBqT9kTMilpOAk6T26RCyl6rvDMyeJDdsSB0=
+github.com/faetools/module-html-nodes v0.0.0-20261223050754-dc4a3fabcfa0 h1:QRmSszEg5Oto5ZsdFofkWGqXZ1dn0G2XL0/xYXcavvc=
+github.com/faetools/module-html-nodes v0.0.0-20261223050754-dc4a3fabcfa0/go.mod h1:l+VH1Swe/N5JCnOHrlrYAVZALViYyAZvNtHHT3ZsJ3c=
