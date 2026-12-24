@@ -3,7 +3,7 @@ module github.com/faetools/module-multilang
 go 1.23.2
 
 require (
-	github.com/faetools/module-css-bundler v0.0.0-20261223230250-dc64b267b972 // indirect
+	github.com/faetools/module-css-bundler v0.0.0-20261224110219-9dea0629d9b3 // indirect
 	github.com/faetools/module-helpers v0.0.0-20261223230205-249c718fc9d9 // indirect
 	github.com/faetools/module-html-nodes v0.0.0-20261223230224-60d48b21c07b // indirect
 )
