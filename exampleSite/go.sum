@@ -92,3 +92,5 @@ github.com/faetools/module-html-nodes v0.0.0-20261224224918-2d0afc11696a h1:hfOx
 github.com/faetools/module-html-nodes v0.0.0-20261224224918-2d0afc11696a/go.mod h1:p1UTUcBfCPdQJJ+GDbjfGh1A8ZY21qdrbl5znpDeJSs=
 github.com/faetools/module-html-nodes v0.0.0-20261225030916-f21b57ba653b h1:onydaazA8Jg1DV4svmp2rwVBzIqiq/ZqJ026ov04w08=
 github.com/faetools/module-html-nodes v0.0.0-20261225030916-f21b57ba653b/go.mod h1:9HCzH2cMyGcHJWbCqMeNBaFalqU6UsPmLOKWOCP++6k=
+github.com/faetools/module-html-nodes v0.0.0-20261225101626-e7509002665b h1:enGe+FnUZ+Q3Gzt12tC+4+E1gbh8i6Mt0MLeRyg80FU=
+github.com/faetools/module-html-nodes v0.0.0-20261225101626-e7509002665b/go.mod h1:9HCzH2cMyGcHJWbCqMeNBaFalqU6UsPmLOKWOCP++6k=
