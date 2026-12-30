@@ -1,7 +1,9 @@
 {
+	"description": "Hugo module that shows a German page and its translation side by side, paragraph by paragraph, for language learners.",
 	"coverage": 100,
 	"devtoolVersion": "v0.0.0-20261229190914-d86fc817d2cb",
 	"kind": "hugo",
+	"reviewed": "2026-12-30T19:11:02Z",
 	"private": true,
 	"tools": {
 		"gotmplfmt": "v0.5.0",
