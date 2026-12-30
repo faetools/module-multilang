@@ -2,6 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://example.org/a-page/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://example.org/a-page/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="de"
+                href="https://example.org/de/a-page/"
+                />
+  </url><url>
     <loc>https://example.org/categories/</loc>
     <xhtml:link
                 rel="alternate"
@@ -13,8 +25,6 @@
                 hreflang="en"
                 href="https://example.org/categories/"
                 />
-  </url><url>
-    <loc>https://example.org/a-page/</loc>
   </url><url>
     <loc>https://example.org/</loc>
     <xhtml:link

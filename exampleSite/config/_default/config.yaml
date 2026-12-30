@@ -1,4 +1,4 @@
-title: Example Podcast Site
+title: Example Multilang Site
 module:
   imports:
     - path: github.com/faetools/module-multilang

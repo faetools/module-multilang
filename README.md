@@ -3,6 +3,33 @@
 
 [![Template Reference](https://img.shields.io/badge/reference-templates-blue)](docs/reference.md) ![Template Coverage](https://img.shields.io/badge/template_coverage-100%25-brightgreen)
 
+<h3 align="center">A page and its translation side by side</h3>
+
+A Hugo module for reading a text in two languages at once, as learners do. Write a page in German and translate it as usual in Hugo. The page of the translation then shows both, paragraph by paragraph: the German first, in orange, and the translation next to it, or below it on a small screen.
+
+## Usage
+
+Import the module in the configuration of the site or module:
+
+```yaml
+module:
+  imports:
+    - path: github.com/faetools/module-multilang
+```
+
+Then render the content of pages with `multilang/content` in place of `.Content`:
+
+```go-html-template
+{{ partial "multilang/content" . }}
+```
+
+For a page `about/index.en.md` with a German one next to it, `about/index.de.md`, it shows both. German pages, and pages without a German version, look as before.
+
+The two are matched by their place: the first paragraph with the first, the second with the second. So both need the same paragraphs, headings and lists in the same order. The build warns where they differ.
+
+Its style goes into the bundle of [module-css-bundler](https://github.com/faetools/module-css-bundler), so each page needs `{{ partial "head/css" . }}` in its head.
+
 ## Additional Information
 
 - [**Template Reference**](docs/reference.md): the partials, shortcodes and render hooks, as their contracts document them.
+- [**Roadmap**](docs/roadmap.md): what is planned and not yet done.
