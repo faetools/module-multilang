@@ -1,3 +1,3 @@
 # github.com/faetools/module-html-nodes v0.0.0-20270101155735-ac6c9fb35252
 # github.com/faetools/module-helpers v0.0.0-20270101155437-43fe16c576d4
-# github.com/faetools/module-css-bundler v0.0.0-20270101191119-c111aac12126
+# github.com/faetools/module-css-bundler v0.0.0-20270101230201-49b737455b15
